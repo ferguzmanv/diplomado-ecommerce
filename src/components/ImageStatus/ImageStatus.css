@@ -1,0 +1,19 @@
+.image-div {
+    border-radius: 10px;
+    z-index: 1;
+    max-width: 400px;
+    max-height: 300px;
+
+}
+
+.tip {
+    border-radius: 30px;
+    background-color: azure;
+    z-index: 2;
+    color: black;
+    position: absolute;
+    top: '20%';
+    margin: 15px;
+    padding-left: 10px;
+    padding-right: 10px;
+}

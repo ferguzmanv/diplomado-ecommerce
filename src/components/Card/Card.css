@@ -1,0 +1,29 @@
+.cardContainer {
+    padding: 10px ;
+}
+
+.cardContainer{
+  border-radius: 14px;
+  overflow: hidden; 
+  background: #111; 
+}
+
+.media img{
+  width: 100%;
+  display: block;
+}
+
+.cardBody{
+  padding: 12px;
+}
+
+.cardTitle{
+  margin: 0;
+  color: white;
+  font-weight: 600;
+}
+
+.cardPrice{
+  margin: 6px 0 0;
+  color: #cfcfcf;
+}
