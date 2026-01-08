@@ -23,20 +23,19 @@ function SearchBar({
         ))}
       </div>
 
-<div className="searchRow">
-      <input
-        className="search"
-        type="text"
-        placeholder="Buscar por producto, categoría o precio..."
-        value={query}
-        onChange={(e) => onQueryChange(e.target.value)}
-      />
+      <div className="searchRow">
+        <input
+          className="search"
+          type="text"
+          placeholder="Buscar por producto o categoría ..."
+          value={query}
+          onChange={(e) => onQueryChange(e.target.value)}
+        />
 
-      <button className="clear" onClick={onClear} type="button">
-        Limpiar
-      </button>
-
-</div>
+        <button className="clear" onClick={onClear} type="button">
+          Limpiar
+        </button>
+      </div>
     </div>
   );
 }

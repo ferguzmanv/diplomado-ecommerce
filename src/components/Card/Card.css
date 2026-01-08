@@ -1,11 +1,9 @@
-.cardContainer {
-    padding: 10px ;
-}
-
 .cardContainer{
   border-radius: 14px;
   overflow: hidden; 
   background: #111; 
+  margin-bottom: 25px;
+  /* padding: 10px ; */
 }
 
 .media img{

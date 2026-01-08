@@ -1,4 +1,5 @@
 import { ImageStatus } from "../index";
+import "./Card.css";
 
 function Card({ title, price, category, image  }) {
   return (
@@ -8,7 +9,6 @@ function Card({ title, price, category, image  }) {
       </div>
 
       <div className="cardBody">
-        {/* <p className="cardCategory">{category}</p> */}
         <p className="cardTitle">{title}</p>
         <p className="cardPrice">{price}</p>
       </div>
