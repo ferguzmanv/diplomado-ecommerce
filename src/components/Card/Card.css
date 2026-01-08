@@ -27,3 +27,14 @@
   margin: 6px 0 0;
   color: #cfcfcf;
 }
+
+.cardCategory {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background-color: #eee;
+  color: #333;
+}
