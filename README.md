@@ -1,16 +1,75 @@
-# React + Vite
+# NovaShop 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![Vista del ecommerce](src/assets/Images/readme/default-img.png)
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Descripción del proyecto
 
-## React Compiler
+**NovaShop** es un e-commerce de retail desarrollado con React, enfocado en la visualización y búsqueda de productos de distintas categorías como tecnología, belleza y hogar.  
+El proyecto permite explorar productos mediante tarjetas visuales, filtrar por categorías y buscar fácilmente a través de una barra de búsqueda, ofreciendo una experiencia simple e intuitiva para el usuario.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Este proyecto fue creado como parte de un ejercicio de práctica en React, priorizando la reutilización de componentes y una estructura clara del código.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Componentes creados
+
+El proyecto está construido a partir de los siguientes componentes reutilizables:
+
+- **Card** → Muestra la información principal del producto (nombre, precio e imagen).
+- **Header** → Encabezado principal de la aplicación.
+- **Footer** → Pie de página con información general.
+- **ImageStatus** → Muestra la imagen del producto junto a su categoría.
+- **SearchBar** → Permite buscar productos y filtrar por categoría.
+
+---
+
+## Tecnologías utilizadas
+
+- **React**
+- **Vite**
+- **JavaScript (JSX)**
+- **CSS**
+
+---
+
+## Instrucciones para ejecutar el proyecto
+
+Sigue estos pasos para ejecutar el proyecto en tu entorno local:
+
+1. **Clona el repositorio**
+   ```bash
+   git clone https://github.com/tu-usuario/nova-shop.git
+
+2. **Ingresa a la carpeta del proyecto**
+   ```bash
+   cd diplomado-ecommerce
+
+3. **Instala las dependencias**
+   ```bash
+   npm install
+
+4. **Ejecuta el proyecto en modo desarrollo**
+   ```bash
+   npm run dev
+
+5. **Abre el navegador**
+   Accede a la URL que aparece en la terminal, normalmente como:
+
+   http://localhost:5173
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

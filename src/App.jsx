@@ -12,6 +12,8 @@ import celularImgA from "./assets/images/products/celular-apple.jpg";
 import celularImg2 from "./assets/images/products/celular2.jpg";
 import audifonos from "./assets/images/products/audifonos.jpg";
 import audifonos2 from "./assets/images/products/Audifonos-2.jpg";
+import television from "./assets/images/products/television.jpg";
+
 import perfumeImg from "./assets/images/products/perfume.jpg";
 import perfumeImg2 from "./assets/images/products/perfume-2.jpg";
 import perfumeImg3 from "./assets/images/products/perfume-3.jpg";
@@ -23,7 +25,7 @@ function App() {
   const hosts = [
     {
       id: 1,
-      name: "Laptop",
+      name: "Notebook",
       price: "$480,260 CLP",
       category: "Tecnologia",
       image: laptopImg2,
@@ -58,7 +60,7 @@ function App() {
     },
     {
       id: 6,
-      name: "Laptop",
+      name: "Notebook",
       price: "$880,990 CLP",
       category: "Tecnologia",
       image: laptopImg,
@@ -73,10 +75,10 @@ function App() {
 
     {
       id: 8,
-      name: "audifonos",
+      name: "Televisión",
       price: "$355,990 CLP",
       category: "Tecnologia",
-      image: audifonos2 ,
+      image: television ,
     },
 
    {
@@ -105,7 +107,7 @@ function App() {
 
         {
       id: 12,
-      name: "Laptop",
+      name: "Notebook",
       price: "$355,990 CLP",
       category: "Tecnologia",
       image: laptopImg,
