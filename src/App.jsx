@@ -1,11 +1,14 @@
-import { useState } from "react";
-import { Card, Header, Footer, ImageStatus } from "./components/index";
+import { useState, useMemo } from "react";
+import {
+  Card,
+  Header,
+  Footer,
+  SearchBar,
+  ImageStatus,
+} from "./components/index";
 import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0);
-  // const [host, setHosts] = useState([]);
-
   const hosts = [
     {
       id: 1,
@@ -48,7 +51,6 @@ function App() {
       price: "$880,990 CLP",
       category: "Tecnologia",
       image: "https://picsum.photos/seed/celular/800/500",
-      // imageUrl: hospImg,
     },
     {
       id: 7,
@@ -56,7 +58,6 @@ function App() {
       price: "$355,990 CLP",
       category: "Tecnologia",
       image: "https://picsum.photos/seed/celular/800/500",
-      // imageUrl: hospImg,
     },
 
     {
@@ -65,19 +66,91 @@ function App() {
       price: "$355,990 CLP",
       category: "Tecnologia",
       image: "https://picsum.photos/seed/celular/800/500",
-      // imageUrl: hospImg,
     },
+
+   {
+      id: 9,
+      name: "Perfume",
+      price: "$80,000 CLP",
+      category: "Belleza",
+      image: "https://picsum.photos/seed/perfume/800/500",
+    },
+
+     {
+      id: 10,
+      name: "Iluminador",
+      price: "$3,990 CLP",
+      category: "Belleza",
+      image: "https://picsum.photos/seed/celular/800/500",
+    },
+
+      {
+      id: 11,
+      name: "Iluminador",
+      price: "$990 CLP",
+      category: "Belleza",
+      image: "https://picsum.photos/seed/celular/800/500",
+    },
+
+        {
+      id: 12,
+      name: "Laptop",
+      price: "$355,990 CLP",
+      category: "Tecnologia",
+      image: "https://picsum.photos/seed/celular/800/500",
+    },
+    
   ];
+
+  const [query, setQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("Todas");
+
+  const categories = useMemo(() => {
+    const unique = Array.from(new Set(hosts.map((h) => h.category)));
+    return ["Todas", ...unique];
+  }, [hosts]);
+
+  const filteredHosts = useMemo(() => {
+    const q = query.trim().toLowerCase();
+
+    return hosts.filter((h) => {
+      const matchCategory =
+        selectedCategory === "Todas" || h.category === selectedCategory;
+
+      const matchQuery =
+        q === "" ||
+        h.name.toLowerCase().includes(q) ||
+        h.category.toLowerCase().includes(q) ||
+        h.price.toLowerCase().includes(q);
+
+      return matchCategory && matchQuery;
+    });
+  }, [hosts, query, selectedCategory]);
+
+  const clearFilters = () => {
+    setQuery("");
+    setSelectedCategory("Todas");
+  };
 
   return (
     <>
-      <Header></Header>
+      <Header />
 
       <h1>Productos</h1>
-      <div className="card"></div>
+
+    
+        <SearchBar
+          query={query}
+          onQueryChange={setQuery}
+          categories={categories}
+          selectedCategory={selectedCategory}
+          onCategoryChange={setSelectedCategory}
+          onClear={clearFilters}
+        />
+      
 
       <div className="container">
-        {hosts.map((host) => (
+        {filteredHosts.map((host) => (
           <Card
             key={host.id}
             title={host.name}
@@ -87,7 +160,14 @@ function App() {
           />
         ))}
       </div>
-        <Footer></Footer>
+
+      {filteredHosts.length === 0 && (
+        <p style={{ textAlign: "center", marginTop: 24 }}>
+          No se encontraron productos con esa búsqueda.
+        </p>
+      )}
+
+      <Footer />
     </>
   );
 }
