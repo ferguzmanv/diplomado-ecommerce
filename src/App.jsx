@@ -4,9 +4,20 @@ import {
   Header,
   Footer,
   SearchBar,
-  ImageStatus,
 } from "./components/index";
 import "./App.css";
+import laptopImg from "./assets/images/products/laptop.jpg";
+import laptopImg2 from "./assets/images/products/laptop-2.jpg";
+import celularImgA from "./assets/images/products/celular-apple.jpg";
+import celularImg2 from "./assets/images/products/celular2.jpg";
+import audifonos from "./assets/images/products/audifonos.jpg";
+import audifonos2 from "./assets/images/products/Audifonos-2.jpg";
+import perfumeImg from "./assets/images/products/perfume.jpg";
+import perfumeImg2 from "./assets/images/products/perfume-2.jpg";
+import perfumeImg3 from "./assets/images/products/perfume-3.jpg";
+import iluminador from "./assets/images/products/iluminador.jpg";
+import maquillaje from "./assets/images/products/maquillaje.jpg";
+
 
 function App() {
   const hosts = [
@@ -15,57 +26,57 @@ function App() {
       name: "Laptop",
       price: "$480,260 CLP",
       category: "Tecnologia",
-      image: "https://picsum.photos/seed/laptop/800/500",
+      image: laptopImg2,
     },
     {
       id: 2,
       name: "Perfume",
       price: "$80,000 CLP",
       category: "Belleza",
-      image: "https://picsum.photos/seed/perfume/800/500",
+      image: perfumeImg3,
     },
     {
       id: 3,
       name: "Celular",
       price: "$1.480,000 CLP",
       category: "Tecnologia",
-      image: "https://picsum.photos/seed/celular/800/500",
+      image: celularImgA,
     },
     {
       id: 4,
-      name: "Iluminador",
+      name: "Maquillaje",
       price: "$33,990 CLP",
       category: "Belleza",
-      image: "https://picsum.photos/seed/celular/800/500",
+      image: maquillaje,
     },
     {
       id: 5,
       name: "Celular",
       price: "$120,500 CLP",
       category: "Tecnologia",
-      image: "https://picsum.photos/seed/celular/800/500",
+      image: celularImg2,
     },
     {
       id: 6,
       name: "Laptop",
       price: "$880,990 CLP",
       category: "Tecnologia",
-      image: "https://picsum.photos/seed/celular/800/500",
+      image: laptopImg,
     },
     {
       id: 7,
-      name: "Laptop",
+      name: " Audifonos",
       price: "$355,990 CLP",
       category: "Tecnologia",
-      image: "https://picsum.photos/seed/celular/800/500",
+      image: audifonos,
     },
 
     {
       id: 8,
-      name: "Laptop",
+      name: "audifonos",
       price: "$355,990 CLP",
       category: "Tecnologia",
-      image: "https://picsum.photos/seed/celular/800/500",
+      image: audifonos2 ,
     },
 
    {
@@ -73,7 +84,7 @@ function App() {
       name: "Perfume",
       price: "$80,000 CLP",
       category: "Belleza",
-      image: "https://picsum.photos/seed/perfume/800/500",
+      image: perfumeImg,
     },
 
      {
@@ -81,15 +92,15 @@ function App() {
       name: "Iluminador",
       price: "$3,990 CLP",
       category: "Belleza",
-      image: "https://picsum.photos/seed/celular/800/500",
+      image: iluminador,
     },
 
       {
       id: 11,
-      name: "Iluminador",
+      name: "Perfume",
       price: "$990 CLP",
       category: "Belleza",
-      image: "https://picsum.photos/seed/celular/800/500",
+      image: perfumeImg2,
     },
 
         {
@@ -97,7 +108,7 @@ function App() {
       name: "Laptop",
       price: "$355,990 CLP",
       category: "Tecnologia",
-      image: "https://picsum.photos/seed/celular/800/500",
+      image: laptopImg,
     },
     
   ];
@@ -135,10 +146,8 @@ function App() {
   return (
     <>
       <Header />
-
+    <main className="page">
       <h1>Productos</h1>
-
-    
         <SearchBar
           query={query}
           onQueryChange={setQuery}
@@ -147,8 +156,6 @@ function App() {
           onCategoryChange={setSelectedCategory}
           onClear={clearFilters}
         />
-      
-
       <div className="container">
         {filteredHosts.map((host) => (
           <Card
@@ -167,6 +174,7 @@ function App() {
         </p>
       )}
 
+     </main>
       <Footer />
     </>
   );

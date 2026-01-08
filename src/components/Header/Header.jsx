@@ -3,7 +3,7 @@ import "./Header.css";
 function Header() {
   return (
     <header className="header">
-      <h1 className="header-title">Mi Tienda</h1>
+      <h1 className="header-title">NovaShop</h1>
 
       <nav className="header-nav">
         <a href="#">Inicio</a>

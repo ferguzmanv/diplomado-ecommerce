@@ -4,7 +4,7 @@ function Footer() {
   return (
     <footer className="footer">
       <p className="footer-text">
-        © {new Date().getFullYear()} Mi Tienda — Todos los derechos reservados
+        © {new Date().getFullYear()} NovaShop — Todos los derechos reservados
       </p>
 
       <div className="footer-links">
