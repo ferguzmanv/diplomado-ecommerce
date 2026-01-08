@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Card, Header, ImageStatus } from "./components/index";
+import { Card, Header, Footer, ImageStatus } from "./components/index";
 import "./App.css";
 
 function App() {
@@ -87,6 +87,7 @@ function App() {
           />
         ))}
       </div>
+        <Footer></Footer>
     </>
   );
 }
