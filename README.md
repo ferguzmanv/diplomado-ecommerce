@@ -1,7 +1,7 @@
 # NovaShop 
 
-![Vista del ecommerce](src/assets/Images/readme/default-img.png)
-
+## Vista del ecommerce
+![Vista del ecommerce](src/assets/Images/readme/nova-shop.png)
 
 ## Descripción del proyecto
 
