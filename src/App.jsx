@@ -6,14 +6,13 @@ import {
   SearchBar,
 } from "./components/index";
 import "./App.css";
+// import { NavLink } from "react-router";
 import laptopImg from "./assets/images/products/laptop.jpg";
 import laptopImg2 from "./assets/images/products/laptop-2.jpg";
 import celularImgA from "./assets/images/products/celular-apple.jpg";
 import celularImg2 from "./assets/images/products/celular2.jpg";
 import audifonos from "./assets/images/products/audifonos.jpg";
-import audifonos2 from "./assets/images/products/Audifonos-2.jpg";
 import television from "./assets/images/products/television.jpg";
-
 import perfumeImg from "./assets/images/products/perfume.jpg";
 import perfumeImg2 from "./assets/images/products/perfume-2.jpg";
 import perfumeImg3 from "./assets/images/products/perfume-3.jpg";
@@ -147,6 +146,9 @@ function App() {
 
   return (
     <>
+       {/* <NavLink to="/product-list" >ir al listado de productos </NavLink>
+      <NavLink to="/product-detail" >ir al producto detalle </NavLink> */}
+
       <Header />
     <main className="page">
       <h1>Productos</h1>

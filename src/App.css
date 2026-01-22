@@ -48,12 +48,3 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;              /* 👈 ESTE es el gap que necesitas */
-  margin-top: 32px;
-  column-gap: 24px;
-  row-gap: 48px;   
-}
