@@ -1,0 +1,8 @@
+.error-message {
+  padding: 24px;
+  background: #2a0f0f;
+  border: 1px solid #ff4d4f;
+  border-radius: 12px;
+  color: #ffb3b3;
+  text-align: center;
+}

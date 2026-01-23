@@ -1,12 +1,12 @@
 import "./SearchBar.css";
 
 function SearchBar({
-  query,
-  onQueryChange,
-  categories,
-  selectedCategory,
-  onCategoryChange,
-  onClear,
+  query = "",
+  onQueryChange = () => {},
+  categories = [],             
+  selectedCategory = "all",
+  onCategoryChange = () => {},
+  onClear = () => {},
 }) {
   return (
     <div className="filters">
