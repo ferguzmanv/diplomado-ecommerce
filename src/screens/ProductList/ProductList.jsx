@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { Card, Loader, ErrorMessage, SearchBar } from "../../components";
+import { Card, Loader, ErrorMessage, SearchBar, Header } from "../../components";
 import "./ProductList.css";
 
 export default function ProductList() {
@@ -55,6 +55,9 @@ export default function ProductList() {
 
   return (
     <>
+
+     <Header />
+
       <h1 className="page-title">Listado de productos</h1>
 
       <SearchBar

@@ -4,7 +4,9 @@ import { NavLink } from "react-router";
 function Header() {
   return (
     <header className="header">
-      <h1 className="header-title">NovaShop</h1>
+    <NavLink to="/" className="header-brand">
+        <h1 className="header-title">NovaShop</h1>
+      </NavLink>
 
       <nav className="header-nav">
       <NavLink to="/product-list" >ir al listado de productos </NavLink>

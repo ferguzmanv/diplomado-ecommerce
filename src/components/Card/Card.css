@@ -1,13 +1,33 @@
-.cardContainer{
-  border-radius: 14px;
-  overflow: hidden; 
-  background: transparent; 
-  margin-bottom: 25px;
+.cardContainer {
+  width: 100%;
+  height: 320px; 
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
 }
 
-.media img{
+.media {
+  height: 220px;
+  overflow: hidden;
+}
+
+.media img {
   width: 100%;
+  height: 100%;
+  object-fit: contain; 
   display: block;
+}
+
+.page {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  text-align: left; 
+}
+
+.page h1 {
+  text-align: center;
 }
 
 .cardBody{

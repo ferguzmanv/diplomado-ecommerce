@@ -1,157 +1,76 @@
-import { useState, useMemo } from "react";
-import {
-  Card,
-  Header,
-  Footer,
-  SearchBar,
-} from "./components/index";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { Card, Header, Footer, SearchBar } from "./components/index";
 import "./App.css";
-// import { NavLink } from "react-router";
-import laptopImg from "./assets/images/products/laptop.jpg";
-import laptopImg2 from "./assets/images/products/laptop-2.jpg";
-import celularImgA from "./assets/images/products/celular-apple.jpg";
-import celularImg2 from "./assets/images/products/celular2.jpg";
-import audifonos from "./assets/images/products/audifonos.jpg";
-import television from "./assets/images/products/television.jpg";
-import perfumeImg from "./assets/images/products/perfume.jpg";
-import perfumeImg2 from "./assets/images/products/perfume-2.jpg";
-import perfumeImg3 from "./assets/images/products/perfume-3.jpg";
-import iluminador from "./assets/images/products/iluminador.jpg";
-import maquillaje from "./assets/images/products/maquillaje.jpg";
-
 
 function App() {
-  const hosts = [
-    {
-      id: 1,
-      name: "Notebook",
-      price: "$480,260 CLP",
-      category: "Tecnologia",
-      image: laptopImg2,
-    },
-    {
-      id: 2,
-      name: "Perfume",
-      price: "$80,000 CLP",
-      category: "Belleza",
-      image: perfumeImg3,
-    },
-    {
-      id: 3,
-      name: "Celular",
-      price: "$1.480,000 CLP",
-      category: "Tecnologia",
-      image: celularImgA,
-    },
-    {
-      id: 4,
-      name: "Maquillaje",
-      price: "$33,990 CLP",
-      category: "Belleza",
-      image: maquillaje,
-    },
-    {
-      id: 5,
-      name: "Celular",
-      price: "$120,500 CLP",
-      category: "Tecnologia",
-      image: celularImg2,
-    },
-    {
-      id: 6,
-      name: "Notebook",
-      price: "$880,990 CLP",
-      category: "Tecnologia",
-      image: laptopImg,
-    },
-    {
-      id: 7,
-      name: " Audifonos",
-      price: "$355,990 CLP",
-      category: "Tecnologia",
-      image: audifonos,
-    },
-
-    {
-      id: 8,
-      name: "Televisión",
-      price: "$355,990 CLP",
-      category: "Tecnologia",
-      image: television ,
-    },
-
-   {
-      id: 9,
-      name: "Perfume",
-      price: "$80,000 CLP",
-      category: "Belleza",
-      image: perfumeImg,
-    },
-
-     {
-      id: 10,
-      name: "Iluminador",
-      price: "$3,990 CLP",
-      category: "Belleza",
-      image: iluminador,
-    },
-
-      {
-      id: 11,
-      name: "Perfume",
-      price: "$990 CLP",
-      category: "Belleza",
-      image: perfumeImg2,
-    },
-
-        {
-      id: 12,
-      name: "Notebook",
-      price: "$355,990 CLP",
-      category: "Tecnologia",
-      image: laptopImg,
-    },
-    
-  ];
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [data, setData] = useState([]);
 
   const [query, setQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("Todas");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+
+  const getProducts = async () => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const response = await fetch("https://dummyjson.com/products");
+      if (!response.ok) throw new Error(`Error HTTP ${response.status}`);
+      const json = await response.json();
+      setData(json.products ?? []);
+    } catch (err) {
+      setError(err?.message ?? "Error desconocido");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getProducts();
+  }, []);
 
   const categories = useMemo(() => {
-    const unique = Array.from(new Set(hosts.map((h) => h.category)));
-    return ["Todas", ...unique];
-  }, [hosts]);
+    const unique = Array.from(new Set((data ?? []).map((p) => p.category)));
+    return ["all", ...unique];
+  }, [data]);
 
-  const filteredHosts = useMemo(() => {
+  const filteredProducts = useMemo(() => {
+    const list = data ?? [];
     const q = query.trim().toLowerCase();
 
-    return hosts.filter((h) => {
+    return list.filter((p) => {
       const matchCategory =
-        selectedCategory === "Todas" || h.category === selectedCategory;
+        selectedCategory === "all" || p.category === selectedCategory;
 
       const matchQuery =
         q === "" ||
-        h.name.toLowerCase().includes(q) ||
-        h.category.toLowerCase().includes(q) ||
-        h.price.toLowerCase().includes(q);
+        (p.title ?? "").toLowerCase().includes(q) ||
+        (p.category ?? "").toLowerCase().includes(q);
 
       return matchCategory && matchQuery;
     });
-  }, [hosts, query, selectedCategory]);
+  }, [data, query, selectedCategory]);
 
   const clearFilters = () => {
     setQuery("");
-    setSelectedCategory("Todas");
+    setSelectedCategory("all");
+  };
+
+  const formatPrice = (value) => {
+    const n = Number(value);
+    if (Number.isNaN(n)) return String(value ?? "");
+    return n.toLocaleString("es-CL", { style: "currency", currency: "CLP" });
   };
 
   return (
     <>
-       {/* <NavLink to="/product-list" >ir al listado de productos </NavLink>
-      <NavLink to="/product-detail" >ir al producto detalle </NavLink> */}
-
       <Header />
-    <main className="page">
-      <h1>Productos</h1>
+
+      <main className="page">
+        <h1>Productos</h1>
+
         <SearchBar
           query={query}
           onQueryChange={setQuery}
@@ -160,25 +79,48 @@ function App() {
           onCategoryChange={setSelectedCategory}
           onClear={clearFilters}
         />
-      <div className="container">
-        {filteredHosts.map((host) => (
-          <Card
-            key={host.id}
-            title={host.name}
-            price={host.price}
-            category={host.category}
-            image={host.image}
-          />
-        ))}
-      </div>
 
-      {filteredHosts.length === 0 && (
-        <p style={{ textAlign: "center", marginTop: 24 }}>
-          No se encontraron productos con esa búsqueda.
-        </p>
-      )}
+        {loading && (
+          <p style={{ textAlign: "center", marginTop: 24 }}>
+            Cargando productos...
+          </p>
+        )}
 
-     </main>
+        {!loading && error && (
+          <p style={{ textAlign: "center", marginTop: 24, color: "crimson" }}>
+            {error}
+          </p>
+        )}
+
+        {!loading && !error && (
+          <>
+            <div className="container">
+              {filteredProducts.map((prd) => (
+                <Link
+                  key={prd.id}
+                  to="/product-detail"
+                  state={prd}
+                  className="cardLink"
+                >
+                  <Card
+                    title={prd.title}
+                    price={formatPrice(prd.price)}
+                    category={prd.category}
+                    image={prd.thumbnail || prd.images?.[0]}
+                  />
+                </Link>
+              ))}
+            </div>
+
+            {filteredProducts.length === 0 && (
+              <p style={{ textAlign: "center", marginTop: 24 }}>
+                No se encontraron productos con esa búsqueda.
+              </p>
+            )}
+          </>
+        )}
+      </main>
+
       <Footer />
     </>
   );
